@@ -1,0 +1,30 @@
+/* Two materials.
+   term  = the machine: near-black, neon green + hot pink, pixel numbers, mono text, scanlines.
+   paper = the person: warm receipt paper, black ink, one orange-red, serif numbers, stamps. */
+:root {
+  --black: #0b0b0d;
+  --neon: #3dff8f;
+  --pink: #ff4fd8;
+  --dimtext: #8b8b95;
+  --paper: #f1ebe1;
+  --ink: #171511;
+  --red: #ff4a24;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  --pixel: 'Silkscreen', var(--mono);
+  --sans: 'Inter Tight Variable', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body { background: #050506; color: #eee; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+
+.cur { display: inline-block; width: 0.55em; height: 1.05em; background: var(--neon); vertical-align: -0.18em; margin-left: 0.15em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* paper texture: dot grain */
+.paper-tex { background-color: var(--paper); background-image: radial-gradient(#0000000b 1px, transparent 1px); background-size: 4px 4px; }
+/* terminal glow + scanlines */
+.term-tex { background: radial-gradient(ellipse at 50% 0%, #3dff8f14, transparent 60%), var(--black); }
+.scan::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background: repeating-linear-gradient(#ffffff06 0 1px, transparent 1px 3px); }

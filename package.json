@@ -1,0 +1,60 @@
+{
+  "name": "rewound-cli",
+  "version": "0.1.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && vite build --config vite.cli.config.ts",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "build:cli": "vite build --config vite.cli.config.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/silkscreen": "^5.3.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "framer-motion": "^15.0.0",
+    "html-to-image": "^1.11.13",
+    "lz-string": "^1.5.0",
+    "oxlint": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "description": "Your year with Claude Code, played back as a story. Runs on your computer, nothing uploaded. Unofficial.",
+  "bin": {
+    "rewound-cli": "dist-cli/rewound.mjs"
+  },
+  "files": [
+    "dist-cli",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "wrapped",
+    "year-in-review",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Jay Patel (https://github.com/Jay100125)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jay100125/rewound.git"
+  },
+  "homepage": "https://github.com/Jay100125/rewound#readme",
+  "bugs": {
+    "url": "https://github.com/Jay100125/rewound/issues"
+  }
+}
