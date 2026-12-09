@@ -62,6 +62,9 @@ export class Aggregator {
   private projectLangs = new Map<string, Map<string, number>>()
   private linesWritten = 0
   private subagents = 0
+  // every subagent run has its own transcript with an agentId, including ones a workflow starts
+  private agentSeen = new Set<string>()
+  private agentRuns = 0
   private skills = new Map<string, number>()
   private slash = new Map<string, number>()
   private mcp = new Map<string, number>()
@@ -79,6 +82,7 @@ export class Aggregator {
 
   addLine(line: string) {
     if (line.length < 20) return
+    if (line.includes('"isSidechain":true')) this.onAgentLine(line)
     const isUser = line.includes('"type":"user"')
     const isAsst = !isUser && line.includes('"type":"assistant"')
     const isTitle = !isUser && !isAsst && (line.includes('"type":"ai-title"') || line.includes('"type":"summary"'))
@@ -93,6 +97,17 @@ export class Aggregator {
     if (d.type === 'ai-title' && d.sessionId && d.aiTitle) this.titles.set(d.sessionId, String(d.aiTitle))
     else if (d.type === 'user') this.onUser(d)
     else if (d.type === 'assistant') this.onAssistant(d)
+  }
+
+  // decided on the first line of each agent: its prompt (old versions start a "Warmup" agent per session: not real work)
+  private onAgentLine(line: string) {
+    const a = /"agentId":"([^"]+)"/.exec(line)
+    if (!a || this.agentSeen.has(a[1])) return
+    this.agentSeen.add(a[1])
+    const ts = /"timestamp":"([^"]+)"/.exec(line)
+    if (!ts || new Date(ts[1]).getFullYear() !== this.year) return
+    if (/"content":"Warmup"/.test(line)) return
+    this.agentRuns++
   }
 
   // ~/.claude/stats-cache.json: running totals Claude Code keeps even after old chats are cleaned up
@@ -404,7 +419,7 @@ export class Aggregator {
       topFile: fileTop,
       languages: top(new Map([...this.langs].map(([l, files]) => [l, files.size])), 6),
       languageCount: this.langs.size,
-      subagents: this.subagents,
+      subagents: Math.max(this.subagents, this.agentRuns),
       skills: top(this.skills, 5),
       slashCommands: top(this.slash, 5),
       mcpServers: top(this.mcp, 5),
